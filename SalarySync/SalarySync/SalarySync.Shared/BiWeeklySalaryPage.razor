@@ -1,0 +1,338 @@
+﻿@page "/biweekly-salary"
+@using Microsoft.AspNetCore.Components
+@using System.Globalization
+
+<PageTitle>Bi-Weekly Salary</PageTitle>
+
+<style>
+    .adp-paystub-container {
+        max-width: 800px;
+        margin: 32px auto;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        padding: 32px 24px;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .adp-header-with-icon {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .adp-header-icon {
+        font-size: 2.5rem;
+        color: #0b5ed7;
+        flex-shrink: 0;
+    }
+
+    .adp-company {
+        font-size: 1.5em;
+        font-weight: 700;
+        color: #0b5ed7;
+    }
+
+    .adp-payinfo {
+        font-size: 1em;
+        color: #444;
+        text-align: right;
+    }
+
+    .adp-section-title {
+        font-size: 1.1em;
+        font-weight: 600;
+        color: #2d3a4a;
+        margin-top: 24px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid #e0e3e7;
+        padding-bottom: 4px;
+    }
+
+    .adp-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 16px;
+    }
+
+        .adp-table th, .adp-table td {
+            padding: 10px 8px;
+            text-align: left;
+        }
+
+        .adp-table th {
+            background: #f4f6f8;
+            color: #333;
+            font-weight: 600;
+            border-bottom: 2px solid #e0e3e7;
+        }
+
+        .adp-table tr {
+            border-bottom: 1px solid #e0e3e7;
+        }
+
+            .adp-table tr:last-child {
+                border-bottom: none;
+            }
+
+        .adp-table tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        .adp-table td {
+            color: #444;
+            vertical-align: middle;
+        }
+
+    .adp-notes, .adp-benefits {
+        background: #f9fafb;
+        border-radius: 6px;
+        padding: 12px 16px;
+        margin-bottom: 12px;
+        color: #555;
+        font-size: 0.98em;
+    }
+</style>
+
+<div class="adp-paystub-container">
+    <div class="adp-header-with-icon">
+        <span class="bi bi-cash-coin adp-header-icon" aria-hidden="true"></span>
+        <div>
+            <div class="adp-company">Acme Corporation</div>
+            @if (salaryData is not null && salaryData.Any())
+            {
+                var latest = salaryData.First();
+                <div class="adp-payinfo">
+                    <div><b>Period Ending:</b> @latest.PayPeriodEnd.ToString("MMM dd, yyyy")</div>
+                    <div><b>Pay Date:</b> @latest.PayDate.ToString("MMM dd, yyyy")</div>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (salaryData is null)
+    {
+        <p>Loading...</p>
+    }
+    else
+    {
+        var latest = salaryData.First();
+        <div>
+            <div class="adp-section-title">Earnings</div>
+            <table class="adp-table">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Hours</th>
+                        <th>Rate</th>
+                        <th>Current</th>
+                        <th>YTD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var earning in latest.Earnings)
+                    {
+                        <tr>
+                            <td>@earning.Description</td>
+                            <td>@earning.Hours</td>
+                            <td>@earning.Rate.ToString("C")</td>
+                            <td>@earning.Amount.ToString("C")</td>
+                            <td>@earning.YtdAmount.ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="adp-section-title">Deductions</div>
+            <table class="adp-table">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Current</th>
+                        <th>YTD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var deduction in latest.DeductionsList)
+                    {
+                        <tr>
+                            <td>@deduction.Description</td>
+                            <td>@deduction.Amount.ToString("C")</td>
+                            <td>@deduction.YtdAmount.ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="adp-section-title">Other Benefits and Information</div>
+            <div class="adp-benefits">
+                @foreach (var benefit in latest.OtherBenefits)
+                {
+                    <div>@benefit</div>
+                }
+            </div>
+
+            <div class="adp-section-title">Summary</div>
+            <table class="adp-table">
+                <tbody>
+                    <tr>
+                        <th>Gross Pay</th>
+                        <td>@latest.GrossPay.ToString("C")</td>
+                    </tr>
+                    <tr>
+                        <th>Total Deductions</th>
+                        <td>@latest.Deductions.ToString("C")</td>
+                    </tr>
+                    <tr>
+                        <th>Net Pay</th>
+                        <td>@latest.NetPay.ToString("C")</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="adp-section-title">Important Notes</div>
+            <div class="adp-notes">
+                @foreach (var note in latest.ImportantNotes)
+                {
+                    <div>@note</div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    [SupplyParameterFromQuery(Name = "hourlyRate")]
+    public decimal? hourlyRate { get; set; }
+
+    [Parameter]
+    [SupplyParameterFromQuery(Name = "hoursWorked")]
+    public decimal? hoursWorked { get; set; }
+
+    private List<BiWeeklySalary>? salaryData;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (hourlyRate.HasValue && hoursWorked.HasValue)
+        {
+            // Calculate based on input
+            var gross = hourlyRate.Value * hoursWorked.Value;
+            var deductions = gross * 0.2m; // Example: 20% deduction
+            var net = gross - deductions;
+
+            salaryData = new List<BiWeeklySalary>
+            {
+                new BiWeeklySalary
+                {
+                    PayPeriodStart = DateTime.Now.AddDays(-14),
+                    PayPeriodEnd = DateTime.Now,
+                    PayDate = DateTime.Now.AddDays(2),
+                    GrossPay = gross,
+                    Deductions = deductions,
+                    NetPay = net,
+                    Earnings = new List<Earning>
+                    {
+                        new Earning
+                        {
+                            Description = "Regular",
+                            Hours = hoursWorked.Value,
+                            Rate = hourlyRate.Value,
+                            Amount = gross,
+                            YtdAmount = gross // For demo, YTD = current
+                        }
+                    },
+                    DeductionsList = new List<Deduction>
+                    {
+                        new Deduction { Description = "Federal Tax", Amount = gross * 0.1m, YtdAmount = gross * 0.1m },
+                        new Deduction { Description = "State Tax", Amount = gross * 0.05m, YtdAmount = gross * 0.05m },
+                        new Deduction { Description = "Other", Amount = gross * 0.05m, YtdAmount = gross * 0.05m }
+                    },
+                    OtherBenefits = new List<string>
+                    {
+                        "Health Insurance: $100.00",
+                        "401(k) Employer Match: $50.00"
+                    },
+                    ImportantNotes = new List<string>
+                    {
+                        "This pay stub was generated from admin input."
+                    }
+                }
+            };
+        }
+        else
+        {
+            // Default/example data
+            salaryData = await GetBiWeeklySalaryAsync();
+        }
+    }
+
+    private Task<List<BiWeeklySalary>> GetBiWeeklySalaryAsync()
+    {
+        var data = new List<BiWeeklySalary>
+        {
+            new BiWeeklySalary
+            {
+                PayPeriodStart = DateTime.Now.AddDays(-14),
+                PayPeriodEnd = DateTime.Now,
+                PayDate = DateTime.Now.AddDays(2),
+                GrossPay = 2000,
+                Deductions = 400,
+                NetPay = 1600,
+                Earnings = new List<Earning>
+                {
+                    new Earning { Description = "Regular", Hours = 80, Rate = 25, Amount = 2000, YtdAmount = 12000 }
+                },
+                DeductionsList = new List<Deduction>
+                {
+                    new Deduction { Description = "Federal Tax", Amount = 200, YtdAmount = 1200 },
+                    new Deduction { Description = "State Tax", Amount = 100, YtdAmount = 600 },
+                    new Deduction { Description = "Medicare", Amount = 50, YtdAmount = 300 },
+                    new Deduction { Description = "Social Security", Amount = 50, YtdAmount = 300 }
+                },
+                OtherBenefits = new List<string>
+                {
+                    "Health Insurance: $100.00",
+                    "401(k) Employer Match: $50.00"
+                },
+                ImportantNotes = new List<string>
+                {
+                    "Verify your personal information is up to date.",
+                    "Contact HR for questions about your deductions."
+                }
+            }
+        };
+        return Task.FromResult(data);
+    }
+
+    // Models (move to shared if needed)
+    public class Earning
+    {
+        public string Description { get; set; } = "";
+        public decimal Hours { get; set; }
+        public decimal Rate { get; set; }
+        public decimal Amount { get; set; }
+        public decimal YtdAmount { get; set; }
+    }
+    public class Deduction
+    {
+        public string Description { get; set; } = "";
+        public decimal Amount { get; set; }
+        public decimal YtdAmount { get; set; }
+    }
+    public class BiWeeklySalary
+    {
+        public DateTime PayPeriodStart { get; set; }
+        public DateTime PayPeriodEnd { get; set; }
+        public DateTime PayDate { get; set; }
+        public decimal GrossPay { get; set; }
+        public decimal Deductions { get; set; }
+        public decimal NetPay { get; set; }
+        public List<Earning> Earnings { get; set; } = new();
+        public List<Deduction> DeductionsList { get; set; } = new();
+        public List<string> OtherBenefits { get; set; } = new();
+        public List<string> ImportantNotes { get; set; } = new();
+    }
+}

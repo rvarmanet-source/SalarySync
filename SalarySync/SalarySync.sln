@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35514.174
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalarySync", "SalarySync\SalarySync\SalarySync.csproj", "{E0DCED7F-C24D-46BC-8BCC-8587A069DF5B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalarySync.Shared", "SalarySync\SalarySync.Shared\SalarySync.Shared.csproj", "{C4F75B7C-7143-4472-AB2D-4E3AD087E22E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalarySync.Web", "SalarySync\SalarySync.Web\SalarySync.Web.csproj", "{0DBEFDFC-6691-4918-835F-8B0C96D399EE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{6E714E21-F295-44D9-8587-31F04FB13605}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E0DCED7F-C24D-46BC-8BCC-8587A069DF5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0DCED7F-C24D-46BC-8BCC-8587A069DF5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0DCED7F-C24D-46BC-8BCC-8587A069DF5B}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{E0DCED7F-C24D-46BC-8BCC-8587A069DF5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0DCED7F-C24D-46BC-8BCC-8587A069DF5B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C4F75B7C-7143-4472-AB2D-4E3AD087E22E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4F75B7C-7143-4472-AB2D-4E3AD087E22E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4F75B7C-7143-4472-AB2D-4E3AD087E22E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4F75B7C-7143-4472-AB2D-4E3AD087E22E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DBEFDFC-6691-4918-835F-8B0C96D399EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DBEFDFC-6691-4918-835F-8B0C96D399EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DBEFDFC-6691-4918-835F-8B0C96D399EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DBEFDFC-6691-4918-835F-8B0C96D399EE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,63 @@
+## Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio
+.vs/
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+## VS Code
+.vscode/
+
+## Rider / JetBrains
+.idea/
+*.sln.iml
+
+## NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.assets.json
+project.nuget.cache
+
+## Test / coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+## Publish output
+publish/
+
+## MAUI / Xamarin / mobile build artifacts
+*.apk
+*.aab
+*.ap_
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.mobileprovision
+
+## Apple / iOS / macOS
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+## Android
+*.keystore
+*.jks
+/local.properties
+
+## Windows app packaging
+AppPackages/
+BundleArtifacts/
+Package.StoreAssocia

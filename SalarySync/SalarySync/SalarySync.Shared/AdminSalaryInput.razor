@@ -1,0 +1,89 @@
+﻿@page "/admin-salary-input"
+@inject NavigationManager Navigation
+
+<PageTitle>Admin Salary Input</PageTitle>
+
+<style>
+    .input-container {
+        max-width: 400px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        padding: 32px 24px;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .input-header-with-icon {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .input-header-icon {
+        font-size: 2.2rem;
+        color: #0b5ed7;
+        flex-shrink: 0;
+    }
+
+    .input-label {
+        font-weight: 500;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .input-field {
+        width: 100%;
+        padding: 8px 10px;
+        margin-bottom: 16px;
+        border: 1px solid #e0e3e7;
+        border-radius: 4px;
+        font-size: 1em;
+    }
+
+    .submit-btn {
+        background: #0b5ed7;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 4px;
+        font-size: 1em;
+        cursor: pointer;
+        font-weight: 600;
+    }
+</style>
+
+<div class="input-container">
+    <div class="input-header-with-icon">
+        <span class="bi bi-pencil-square input-header-icon" aria-hidden="true"></span>
+        <h2 style="margin-bottom:0;">Enter Work Details</h2>
+    </div>
+    <EditForm Model="@inputModel" OnValidSubmit="HandleValidSubmit">
+        <div>
+            <label class="input-label" for="hourlyRate">Hourly Rate ($)</label>
+            <InputNumber id="hourlyRate" class="input-field" @bind-Value="inputModel.HourlyRate" step="0.01" required />
+        </div>
+        <div>
+            <label class="input-label" for="hoursWorked">Hours Worked</label>
+            <InputNumber id="hoursWorked" class="input-field" @bind-Value="inputModel.HoursWorked" step="0.01" required />
+        </div>
+        <button type="submit" class="submit-btn">Publish</button>
+    </EditForm>
+</div>
+
+@code {
+    private AdminInputModel inputModel = new();
+
+    private void HandleValidSubmit()
+    {
+        var url = $"biweekly-salary?hourlyRate={inputModel.HourlyRate}&hoursWorked={inputModel.HoursWorked}";
+        Navigation.NavigateTo(url);
+    }
+
+    public class AdminInputModel
+    {
+        public decimal HourlyRate { get; set; }
+        public decimal HoursWorked { get; set; }
+    }
+}
